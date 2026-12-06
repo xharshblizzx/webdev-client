@@ -16,6 +16,7 @@ import {
   type Question,
   type Quiz,
 } from "../../quiz";
+import useIsFaculty from "../../../../../account/useIsFaculty";
 
 const field = "w-full rounded border border-neutral-300 px-3 py-1.5";
 const label = "font-medium sm:w-48 sm:text-right";
@@ -26,6 +27,7 @@ export default function QuizEditor() {
   const courseId = String(cid);
   const quizId = String(qid);
   const router = useRouter();
+  const isFaculty = useIsFaculty();
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [tab, setTab] = useState<"details" | "questions">("details");
   const [editing, setEditing] = useState<string[]>([]);
@@ -39,6 +41,7 @@ export default function QuizEditor() {
       setTab("questions");
     }
   }, [quizId]);
+  if (!isFaculty) return <p>Only faculty can edit quizzes.</p>;
   if (!quiz) return <p>Loading quiz...</p>;
 
   const set = (changes: Partial<Quiz>) => setQuiz({ ...quiz, ...changes });

@@ -70,6 +70,7 @@ export default function Profile() {
       />
       <select
         id="wd-role"
+        disabled
         value={profile.role}
         onChange={(e) => setProfile({ ...profile, role: e.target.value })}
         className={`${field} bg-white`}
