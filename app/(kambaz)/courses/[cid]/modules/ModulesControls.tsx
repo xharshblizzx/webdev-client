@@ -1,8 +1,13 @@
+import useIsFaculty from "../../../account/useIsFaculty";
 import ModuleEditor from "./ModuleEditor";
 
 export default function ModulesControls() {
+  const isFaculty = useIsFaculty();
   return (
-    <div id="wd-modules-controls" className="mb-3 flex flex-wrap items-center gap-2">
+    <div
+      id="wd-modules-controls"
+      className="mb-3 flex flex-wrap items-center gap-2"
+    >
       <button
         type="button"
         className="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm"
@@ -22,7 +27,7 @@ export default function ModulesControls() {
         <option value="publish-all">Publish All</option>
         <option value="unpublish-all">Unpublish All</option>
       </select>
-      <ModuleEditor />
+      {isFaculty && <ModuleEditor />}
     </div>
   );
 }

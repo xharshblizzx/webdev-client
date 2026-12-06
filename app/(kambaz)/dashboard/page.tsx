@@ -8,6 +8,7 @@ import {
   type Course,
 } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
+import useIsFaculty from "../account/useIsFaculty";
 
 export default function Dashboard() {
   const courses = useCoursesStore((state) => state.courses);
@@ -16,6 +17,7 @@ export default function Dashboard() {
   const updateCourse = useCoursesStore((state) => state.updateCourse);
   const deleteCourse = useCoursesStore((state) => state.deleteCourse);
   const { currentUser } = useAccountContext();
+  const isFaculty = useIsFaculty();
   const [course, setCourse] = useState<Course>(emptyCourse);
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [myCourseIds, setMyCourseIds] = useState<string[]>([]);
@@ -76,6 +78,8 @@ export default function Dashboard() {
         )}
       </h1>
       <hr />
+      {isFaculty && (
+        <>
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
         <button
@@ -126,6 +130,8 @@ export default function Dashboard() {
         />
       </div>
       <hr />
+        </>
+      )}
       <h2 id="wd-dashboard-published">Published Courses ({courses.length})</h2>
       <hr />
       <div
@@ -138,6 +144,7 @@ export default function Dashboard() {
             course={c}
             enrolled={myCourseIds.includes(c._id)}
             showEnroll={!!currentUser}
+            canEdit={isFaculty}
             onEdit={() => setCourse(c)}
             onDelete={() => onDeleteCourse(c._id)}
             onToggleEnrollment={() => onToggleEnrollment(c._id)}
