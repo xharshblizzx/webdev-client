@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/labs/lab3", id: "wd-lab3-link", label: "Lab 3", match: (p: string) => p.includes("/lab3") },
   { href: "/labs/lab4", id: "wd-lab4-toc-link", label: "Lab 4", match: (p: string) => p.includes("/lab4") },
   { href: "/labs/lab5", id: "wd-lab5-toc-link", label: "Lab 5", match: (p: string) => p.includes("/lab5") },
+  { href: "/labs/lab6", id: "wd-lab6-toc-link", label: "Lab 6", match: (p: string) => p.includes("/lab6") },
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://github.com/xharshblizzx/webdev-server", id: "wd-toc-server-github", label: "Server Repo", match: () => false },
   { href: process.env.NEXT_PUBLIC_HTTP_SERVER ?? "", id: "wd-toc-server-url", label: "Server", match: () => false },
